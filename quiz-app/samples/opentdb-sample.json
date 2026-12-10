@@ -1,0 +1,123 @@
+{
+    "response_code": 0,
+    "results": [
+        {
+            "type": "multiple",
+            "difficulty": "medium",
+            "category": "Entertainment: Television",
+            "question": "Who was the winner of the 2016 WWE Royal Rumble?",
+            "correct_answer": "Triple H",
+            "incorrect_answers": [
+                "Roman Reigns",
+                "AJ Styles",
+                "Dean Ambrose"
+            ]
+        },
+        {
+            "type": "multiple",
+            "difficulty": "medium",
+            "category": "History",
+            "question": "Who is attributed credit for recording the epic poem The Odyssey?",
+            "correct_answer": "Homer",
+            "incorrect_answers": [
+                "Aristotle",
+                "Odysseus",
+                "Socrates"
+            ]
+        },
+        {
+            "type": "multiple",
+            "difficulty": "medium",
+            "category": "Entertainment: Japanese Anime &amp; Manga",
+            "question": "Who is the creator of the manga series &quot;One Piece&quot;?",
+            "correct_answer": "Eiichiro Oda",
+            "incorrect_answers": [
+                "Yoshihiro Togashi",
+                "Hayao Miyazaki",
+                "Masashi Kishimoto"
+            ]
+        },
+        {
+            "type": "multiple",
+            "difficulty": "hard",
+            "category": "Science: Computers",
+            "question": "Which kind of algorithm is Ron Rivest not famous for creating?",
+            "correct_answer": "Secret sharing scheme",
+            "incorrect_answers": [
+                "Hashing algorithm",
+                "Asymmetric encryption",
+                "Stream cipher"
+            ]
+        },
+        {
+            "type": "multiple",
+            "difficulty": "hard",
+            "category": "Entertainment: Board Games",
+            "question": "In standard Monopoly, what&#039;s the rent if you land on Park Place with no houses?",
+            "correct_answer": "$35",
+            "incorrect_answers": [
+                "$30",
+                "$50",
+                "$45"
+            ]
+        },
+        {
+            "type": "multiple",
+            "difficulty": "hard",
+            "category": "History",
+            "question": "Pianist Fr&eacute;d&eacute;ric Chopin was a composer of which musical era?",
+            "correct_answer": "Romantic",
+            "incorrect_answers": [
+                "Classic",
+                "Baroque",
+                "Renaissance"
+            ]
+        },
+        {
+            "type": "multiple",
+            "difficulty": "hard",
+            "category": "Geography",
+            "question": "The Suez Canal is located in which African country?",
+            "correct_answer": "Egypt",
+            "incorrect_answers": [
+                "Libya",
+                "Ghana",
+                "Nigeria"
+            ]
+        },
+        {
+            "type": "multiple",
+            "difficulty": "medium",
+            "category": "History",
+            "question": "When was the United States National Security Agency established?",
+            "correct_answer": "November 4, 1952",
+            "incorrect_answers": [
+                "July 26, 1908",
+                " July 1, 1973",
+                " November 25, 2002"
+            ]
+        },
+        {
+            "type": "multiple",
+            "difficulty": "easy",
+            "category": "Entertainment: Television",
+            "question": "In Supernatural, what&#039;s is Sam&#039;s brothers name?",
+            "correct_answer": "Dean",
+            "incorrect_answers": [
+                "Dave",
+                "Steve",
+                "Mike"
+            ]
+        },
+        {
+            "type": "boolean",
+            "difficulty": "easy",
+            "category": "Entertainment: Music",
+            "question": "Lead Singer Rivers Cuomo of American rock band Weezer attended Harvard.",
+            "correct_answer": "True",
+            "incorrect_answers": [
+                "False"
+            ]
+        }
+    ]
+}
