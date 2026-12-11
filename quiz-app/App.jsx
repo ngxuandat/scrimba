@@ -1,9 +1,20 @@
 import { useEffect, useState } from 'react'
 import Question from './Question'
+import {decode} from 'html-entities'
+
 export default function App() {
 
     const [questions, setQuestions] = useState([])
     const [gameState, setGameState] = useState('start-screen');
+    const [selectedAnswers, setSelectedAnswers] = useState(Array(5).fill(null));
+
+    function selectAnswer(questionIndex, selection) {
+        setSelectedAnswers(prev=>{
+            const next = [...prev]
+            next[questionIndex] = selection
+            return next
+        })
+    }
 
 
     async function startGame() {
@@ -23,31 +34,44 @@ export default function App() {
     console.log(gameState)
 
     function loadQuestions(questions) {
-        return questions.map((eachQuestion, id) => {
+        return questions.map((eachQuestion, index) => {
             return (
                 <Question
-                    key={id}
+                    key={`q_${index})`}
                     question={eachQuestion.question}
                     correct_answer={eachQuestion.correct_answer}
                     incorrect_answers={eachQuestion.incorrect_answers}
                     gameState={gameState}
+                    questionIndex={index}
+                    selectAnswer={selectAnswer}
+                    selected={selectedAnswers[index]}
                 />
             )
         });
     }
 
-    const loadedQuestions = loadQuestions(questions);
 
 
-    function checkAnswer() {
+    function getResults() {
         // 1 display correct answer
-        setGameState('show-results')
         // if wrong answer, paint it red
         // 2 display number of correct answer
-        const correctAnswerNumber = document.getElementsByClassName("wrong-answer")
-        console.log(correctAnswerNumber)
+        const correctAnswerArr = questions.map(each=>decode(each.correct_answer));
+        console.log(correctAnswerArr)
+        console.log(selectedAnswers)
+        const correctAnswerNumber = correctAnswerArr.reduce((correctNum, curr, questionIndex)=>{
+            if (curr === selectedAnswers[questionIndex]) {
+                console.log(curr === selectedAnswers[questionIndex])
+                return  correctNum + 1
+            } else {
+                return correctNum
+            }
+        }, 0)
         // show playagain button
+
+        return correctAnswerNumber
     }
+
 
 
 
@@ -60,8 +84,12 @@ export default function App() {
             </div>}
             {
                 gameState !== "start-screen" && <div className='game-screen'>
-                    {loadedQuestions}
-                    <button className="check-button" onClick={checkAnswer}>Check answers</button>
+                    {loadQuestions(questions)}
+                    {gameState === 'game-started' && <button className="check-button" onClick={()=>setGameState('show-results')}>Check answers</button>}
+                    {gameState === 'show-results' && <>
+                        <p id="game-result">{`You scored ${getResults()}/5 correct answers`}</p>
+                        <button className="start-button">Play again</button>
+                    </>}
                 </div>
             }
         </main>

@@ -1,7 +1,7 @@
 import {decode} from 'html-entities'
 import { useState} from 'react'
 
-export default function Question({question, correct_answer, incorrect_answers, gameState}) {
+export default function Question({question, correct_answer, incorrect_answers, gameState, questionIndex, selectAnswer, selected}) {
     function shuffleArray(array) {
         for (let i=array.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -12,7 +12,6 @@ export default function Question({question, correct_answer, incorrect_answers, g
 
     const [answers, setAsnswers] = useState(shuffleArray([correct_answer, ...incorrect_answers]))
 
-    const [selected, setSelected] = useState(null)
 
 
     const answerButtons = answers.map((each) => {
@@ -29,7 +28,7 @@ export default function Question({question, correct_answer, incorrect_answers, g
             return <button
                         className={`answer-button ${buttonClasses}`}
                         key={each}
-                        onClick={()=>setSelected(each)}
+                        onClick={()=>selectAnswer(questionIndex ,each)}
                         disabled={ gameState==='show-results' ? true : false}
                     >{each}</button>
         })
