@@ -2,15 +2,22 @@
     box-sizing: border-box;
 }
 
+#root {
+    width: 60%;
+
+    display: block;
+    margin: auto;
+}
+
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     font-family: "karla", sans-serif;
 }
 
 main {
     width: 80%;
+    display: block;
+    margin:50px auto;
+
 }
 
 .start-screen {
@@ -71,4 +78,22 @@ hr {
 .wrong-answer {
     background-color: #F8BCBC;
     border: none;
+}
+
+
+.play-again-container {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+body::before {
+    content: "";
+    position: fixed;          /* pinned to the window, ignores scrolling */
+    left: -60px;              /* negative = bleeds off the edge, like the design */
+    bottom: -60px;
+    width: 300px;
+    height: 235px;            /* the 297 x 235 from your screenshot */
+    z-index: -1;              /* behind all your content */
+    pointer-events: none;     /* clicks pass through */
+    background: #DEEBF8; border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
 }
