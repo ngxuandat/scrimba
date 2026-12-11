@@ -38,14 +38,15 @@ export default function App() {
 
     return (
         <main>
-            {gameState === "start-screen" && <>
+            {gameState === "start-screen" && <div className='start-screen'>
                 <h1>Quizzical</h1>
                 <p>A silly game where you answer trivial (but funny!) questions</p>
                 <button className="start-button" onClick={startGame}>Start Quiz</button>
-            </>}
+            </div>}
             {
                 gameState === "game-started" && <>
                     {loadQuestions(questions)}
+                    <button className="check-button">Check answers</button>
                 </>
             }
         </main>
